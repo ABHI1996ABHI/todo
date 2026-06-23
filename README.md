@@ -37,13 +37,7 @@ Designed to demonstrate solid software engineering practices in client-side web 
 - **CSS3 Grid & Flexbox**: Clean layout separation without heavy styling frameworks (like Bootstrap or Tailwind).
 - **Vanilla JS (ES6+)**: Module-ready clean JavaScript implementing structural DOM cache strategies and event handlers.
 
-### Engineering Best Practices Demonstrated
-1. **DOM Access Caching**: Avoids query selector bottlenecks by caching active DOM nodes in a static lookup map (`DOM` element cache).
-2. **Minimizing Reflows via Document Fragments**: Uses a `DocumentFragment` to batch DOM list elements off-screen before inserting them in a single paint operation.
-3. **Transition Coordination**: Uses JS `transitionend` event listeners to sync state mutations with CSS layout animations (preventing visual glitching during deletions).
-4. **No-Dependency Bundle**: Operates at 100% efficiency, keeping loading times under **150ms** with zero dependencies on external scripts.
 
----
 
 ## 📂 Project Architecture
 
@@ -119,14 +113,10 @@ itemElement.addEventListener('transitionend', () => {
 
 ---
 
-## ✨ Implemented Core Features
-- [x] **Drag-and-Drop Reordering**: Allows users to manually prioritize tasks using the native HTML5 Drag and Drop API.
-- [x] **Sub-tasks & Checklists**: Nest sub-steps inside main tasks for granular tracking.
-- [x] **Categories/Tags**: Color-coded category tags to group personal, work, and wellness items.
-
 ## 🔮 Future Enhancements
-- [ ] **Data Export/Import**: Backup tasks to local JSON file.
-- [ ] **Due Dates & Reminders**: Enable setting simple notification dates for tasks.
+- [ ] **Drag-and-Drop Reordering**: Allow users to manually prioritize tasks using the HTML5 Drag and Drop API.
+- [ ] **Sub-tasks & Checklists**: Nest sub-steps inside main tasks for granular tracking.
+- [ ] **Categories/Tags**: Color-coded category tags to group personal, work, and wellness items.
 
 ---
 
