@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beautiful, feature-rich Todo application built with pure JavaScript. Manage your tasks with style.">
+    <title>TaskFlow — Pure JS Todo App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background orbs -->
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <h1>TaskFlow</h1>
+            </div>
+            <p class="tagline">Organize your day, one task at a time</p>
+        </header>
+
+        <!-- Input Section -->
+        <div class="input-section">
+            <form id="todo-form" class="todo-form">
+                <div class="input-wrapper">
+                    <span class="input-icon">＋</span>
+                    <input
+                        type="text"
+                        id="todo-input"
+                        class="todo-input"
+                        placeholder="What needs to be done?"
+                        autocomplete="off"
+                        maxlength="120"
+                    >
+                </div>
+                <div class="select-wrapper">
+                    <select id="category-input" class="category-select" aria-label="Task Category">
+                        <option value="Personal">🔵 Personal</option>
+                        <option value="Work">🟣 Work</option>
+                        <option value="Shopping">💗 Shopping</option>
+                        <option value="Wellness">🟢 Wellness</option>
+                    </select>
+                </div>
+                <button type="submit" id="add-btn" class="add-btn">
+                    Add Task
+                </button>
+            </form>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar" id="stats-bar">
+            <div class="stat">
+                <span class="stat-number" id="total-count">0</span>
+                <span class="stat-label">Total</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" id="active-count">0</span>
+                <span class="stat-label">Active</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" id="completed-count">0</span>
+                <span class="stat-label">Done</span>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs" id="filter-tabs">
+            <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
+            <button class="filter-btn" data-filter="active" id="filter-active">Active</button>
+            <button class="filter-btn" data-filter="completed" id="filter-completed">Completed</button>
+        </div>
+
+        <!-- Todo List -->
+        <main>
+            <ul class="todo-list" id="todo-list" role="list" aria-label="Todo items">
+                <!-- Todo items will be rendered here by JS -->
+            </ul>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">📋</div>
+                <p class="empty-title">No tasks yet</p>
+                <p class="empty-subtitle">Add your first task above to get started!</p>
+            </div>
+        </main>
+
+        <!-- Footer Actions -->
+        <div class="footer-actions" id="footer-actions">
+            <span class="items-left" id="items-left">0 items left</span>
+            <button class="clear-completed-btn" id="clear-completed-btn">
+                Clear Completed
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast notification container -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
